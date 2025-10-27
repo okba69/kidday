@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createChildSchema } from "@/lib/validations";
 
 type CreateChildInput = {
@@ -62,7 +63,9 @@ export async function createChildAction(input: CreateChildInput) {
     owner_id: user.id,
   };
 
-  const { data: child, error } = await supabase
+  const admin = createAdminClient();
+
+  const { data: child, error } = await admin
     .from("children")
     .insert(payload)
     .select("id, name, date_of_birth, notes, owner_id, created_at")
