@@ -60,8 +60,8 @@ function childInitials(name: string) {
 
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-white/60 bg-white/80 py-16 text-center shadow-lg backdrop-blur">
-      <Baby className="h-12 w-12 text-indigo-500" aria-hidden />
+    <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-[var(--color-border)] bg-white py-16 text-center shadow-md">
+      <Baby className="h-12 w-12 text-indigo-500/80" aria-hidden />
       <div className="space-y-1">
         <h3 className="text-xl font-semibold text-slate-900">No children yet</h3>
         <p className="text-sm text-slate-500">
@@ -71,7 +71,7 @@ function EmptyState() {
       </div>
       <AddChildDialog
         trigger={(
-          <Button className="gap-2 rounded-full bg-indigo-600 px-5 py-2 text-base font-semibold shadow-md hover:bg-indigo-500">
+          <Button className="gap-2 rounded-full bg-indigo-600 px-5 py-2 text-base font-semibold text-white shadow-sm hover:bg-indigo-500">
             <Plus className="h-4 w-4" aria-hidden />
             Add child
           </Button>
@@ -132,23 +132,18 @@ export default async function AppPage() {
 
   return (
     <div className="space-y-10 pb-16">
-      <section className="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-[var(--color-surface)] p-8 shadow-[var(--shadow-lg)] backdrop-blur md:flex md:items-center md:justify-between md:p-12">
-        <div className="pointer-events-none absolute -right-20 top-10 h-56 w-56 rounded-full bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.25),transparent_60%)] blur-3xl" />
-        <div className="pointer-events-none absolute -left-16 bottom-4 h-44 w-44 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.2),transparent_60%)] blur-3xl" />
-        <div className="space-y-2">
-          <span className="inline-flex items-center rounded-full border border-white/60 bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-indigo-500 shadow-sm">
-            Dashboard
-          </span>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+      <section className="flex flex-col gap-5 rounded-2xl border border-[var(--color-border)] bg-white p-8 shadow-lg md:flex-row md:items-center md:justify-between">
+        <div className="space-y-3">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Track every moment together
           </h1>
           <p className="max-w-2xl text-sm text-slate-500 sm:text-base">
-            Manage your children, review the timeline, and invite caregivers with a collaborative workspace designed for families and teams.
+            Add children, share updates, and keep every caregiver aligned with a clear, simple workspace.
           </p>
         </div>
         <AddChildDialog
           trigger={(
-            <Button className="z-10 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 px-8 py-3 text-base font-semibold text-white shadow-[0_12px_30px_rgba(99,102,241,0.35)] transition hover:brightness-105 sm:w-auto">
+            <Button className="w-full gap-2 rounded-full bg-indigo-600 px-7 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-500 sm:w-auto">
               <Plus className="h-4 w-4" aria-hidden />
               Add child
             </Button>
@@ -164,7 +159,7 @@ export default async function AppPage() {
               Your shared space to coordinate care, activities, and milestones.
             </p>
           </div>
-          <Badge className="rounded-full border border-white/70 bg-white/80 px-3 py-1 text-indigo-500 shadow-sm backdrop-blur" variant="outline">
+          <Badge className="rounded-full border border-[var(--color-border)] bg-white px-3 py-1 text-indigo-500 shadow-sm" variant="outline">
             {children.length} {children.length === 1 ? "child" : "children"}
           </Badge>
         </div>
@@ -176,14 +171,14 @@ export default async function AppPage() {
             {children.map((child) => (
               <Card
                 key={child.id}
-                className="border border-white/60 bg-white/85 shadow-lg transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl"
+                className="border border-[var(--color-border)] bg-white shadow-lg transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl"
               >
                 <CardHeader className="flex flex-row items-start gap-4">
-                  <Avatar className="size-14 border border-white/60 shadow-sm">
+                  <Avatar className="size-14 border border-[var(--color-border)] bg-white shadow-sm">
                     {child.photo_url ? (
                       <AvatarImage src={child.photo_url} alt={child.name} />
                     ) : null}
-                    <AvatarFallback className="bg-indigo-600 text-lg font-semibold text-white">
+                    <AvatarFallback className="bg-indigo-600/90 text-lg font-semibold text-white">
                       {childInitials(child.name)}
                     </AvatarFallback>
                   </Avatar>
@@ -216,7 +211,7 @@ export default async function AppPage() {
                     </span>
                   </p>
                 </CardContent>
-                <CardFooter className="flex justify-end border-t border-white/60 bg-white/60 px-6 py-4">
+                <CardFooter className="flex justify-end border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-6 py-4">
                   <Button
                     variant="ghost"
                     className="gap-2 rounded-full text-indigo-600 hover:bg-indigo-100 hover:text-indigo-700"

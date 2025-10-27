@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { createClient } from "@/lib/supabase/server";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Dashboard - KidDay",
@@ -54,45 +53,31 @@ export default async function AppLayout({
   const initials = getInitials(profile?.name ?? null, session.user.email ?? undefined);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-tr from-[var(--bg-gradient-start)] via-[var(--bg-gradient-mid)] to-[var(--bg-gradient-end)]" />
-        <div className="absolute inset-0 opacity-70" style={{ backgroundImage: "var(--grid-bg)" }} />
-        <div className="absolute -top-48 -left-40 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.35),transparent)] blur-3xl" />
-        <div className="absolute top-1/3 right-[-20%] h-96 w-[55%] rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.25),transparent_60%)] blur-3xl" />
-      </div>
-
-      <header className="sticky top-0 z-30 border-b border-white/40 bg-[var(--color-surface)]/80 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-6 py-3">
+    <div className="min-h-screen bg-[var(--color-background)]">
+      <header className="border-b border-[var(--color-border)] bg-white">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
           <Link
             href="/app"
-            className="group relative flex items-center gap-3 rounded-full border border-white/80 bg-white/90 px-4 py-2 shadow-md transition-transform hover:-translate-y-0.5"
+            className="text-2xl font-semibold tracking-tight text-slate-900"
           >
-            <span className="rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 px-3 py-1 text-sm font-semibold text-white shadow-inner">
-              KidDay
-            </span>
-            <span className="hidden text-sm font-medium text-slate-600 sm:inline">
-              Care Dashboard
-            </span>
+            KidDay
           </Link>
 
-          <div className="flex items-center gap-3 rounded-full border border-white/70 bg-white/80 px-3 py-1.5 shadow-sm backdrop-blur">
+          <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
-              <p className="text-sm font-semibold text-slate-900">{displayName}</p>
+              <p className="text-sm font-medium text-slate-900">{displayName}</p>
               {secondaryLine ? (
                 <p className="text-xs text-slate-500">{secondaryLine}</p>
-              ) : (
-                <p className="text-xs text-slate-400">Magic link user</p>
-              )}
+              ) : null}
             </div>
-            <Avatar className="size-10 border border-white/70 shadow-sm">
+            <Avatar className="size-10 border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm">
               {profile?.avatar_url ? (
                 <AvatarImage
                   src={profile.avatar_url}
                   alt={profile?.name ?? "Account avatar"}
                 />
               ) : null}
-              <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-sky-500 text-white">
+              <AvatarFallback className="bg-[var(--color-secondary)] text-slate-700">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -100,9 +85,7 @@ export default async function AppLayout({
         </div>
       </header>
 
-      <main className={cn("relative z-10 mx-auto w-full px-6 py-10", "max-w-[88rem]")}>
-        {children}
-      </main>
+      <main className="mx-auto w-full max-w-6xl px-6 py-10">{children}</main>
     </div>
   );
 }
